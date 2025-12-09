@@ -1,0 +1,127 @@
+<div class="gradient-bg min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <!-- Logo/Header -->
+    <div class="text-center mb-8 fade-in">
+      <div class="inline-block bg-white rounded-full p-4 mb-4 shadow-lg">
+        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+      </div>
+      <h1 class="text-4xl font-bold text-white mb-2">Proiect ISI</h1>
+      <p class="text-green-100 text-lg">Sistem de Autentificare</p>
+    </div>
+
+    <!-- Form Container -->
+    <div class="glass-effect rounded-2xl shadow-2xl p-8 fade-in">
+      <!-- Alert Messages -->
+      <div *ngIf="errorMessage" class="mb-6 p-4 rounded-lg text-sm font-medium bg-red-100 text-red-800 border border-red-200">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="mb-6 p-4 rounded-lg text-sm font-medium bg-green-100 text-green-800 border border-green-200">
+        {{ successMessage }}
+      </div>
+
+      <!-- Register Form -->
+      <form *ngIf="!isLoginMode" [formGroup]="registerForm" (ngSubmit)="onRegister()" class="space-y-5">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Prenume *</label>
+          <input type="text" formControlName="firstName"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Prenumele trebuie să aibă cel puțin 2 caractere
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Nume de familie *</label>
+          <input type="text" formControlName="lastName"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Numele trebuie să aibă cel puțin 2 caractere
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Număr de telefon *</label>
+          <input type="tel" formControlName="phoneNumber" placeholder="0123456789"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="registerForm.get('phoneNumber')?.invalid && registerForm.get('phoneNumber')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Numărul de telefon trebuie să aibă 10 cifre
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+          <input type="email" formControlName="email"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Formatul email-ului nu este valid
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Parolă *</label>
+          <input type="password" formControlName="password"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Parola trebuie să aibă cel puțin 6 caractere
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid || isLoading"
+                class="w-full btn-primary text-white py-3 rounded-lg font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+          <span *ngIf="!isLoading">Creează cont</span>
+          <span *ngIf="isLoading">Se procesează...</span>
+        </button>
+      </form>
+
+      <!-- Login Form -->
+      <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-5">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+          <input type="email" formControlName="email"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Formatul email-ului nu este valid
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Parolă *</label>
+          <input type="password" formControlName="password"
+                 class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-green-600 transition-all">
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+               class="text-red-500 text-xs mt-1">
+            Parola este obligatorie
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="loginForm.invalid || isLoading"
+                class="w-full btn-primary text-white py-3 rounded-lg font-semibold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+          <span *ngIf="!isLoading">Conectează-te</span>
+          <span *ngIf="isLoading">Se conectează...</span>
+        </button>
+      </form>
+
+      <!-- Form Toggle -->
+      <div class="mt-6 text-center">
+        <a href="#" (click)="toggleMode(); $event.preventDefault()" 
+           class="text-green-600 font-semibold hover:text-green-700 transition-colors">
+          {{ isLoginMode ? 'Nu ai cont? Înregistrează-te' : 'Ai deja un cont? Conectează-te' }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-6 text-white/80 text-sm fade-in">
+      <p>© 2025 Proiect ISI. Toate drepturile rezervate.</p>
+    </div>
+  </div>
+</div>
+
